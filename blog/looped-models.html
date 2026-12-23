@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking Machines' Looped Model Gains No-CoT Reasoning Unevenly Across Tasks — Maheep Chaudhary</title>
+<meta name="description" content="Experiments on Thinking Machines' TML-d24-varloop-research model for 1–5 loops on the NoCoT benchmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#0f5e5a;--signal:#c8500a}
+body{margin:0;background:#ffffff;color:#1a1a1a;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss03'}
+a{color:var(--accent)}a:hover{color:#0a4441}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px 96px}
+header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6e6e6}
+.back{font-size:15px;font-weight:500;text-decoration:none}
+.date{font-size:14px;color:#5a5f66;font-variant-numeric:tabular-nums}
+h1{font-weight:700;font-size:32px;line-height:1.2;letter-spacing:-0.025em;margin:40px 0 24px}
+h2{font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-0.015em;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid #e6e6e6}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px;display:grid;gap:8px}
+code{font-size:0.9em;background:#f1f2f4;padding:1px 5px;border-radius:4px}
+.tldr{border:1px solid #dde1e6;border-radius:10px;background:#fafbfc;padding:16px 20px;margin:0 0 28px}
+.tldr h2{margin:0 0 10px;padding:0;border:none;font-size:14px;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent)}
+.tldr ul{margin:0}
+.fig-cap{border-left:3px solid #dde1e6;padding:8px 14px;margin:18px 0;color:#5a5f66;font-size:14.5px;font-style:italic;background:#fafbfc;border-radius:0 6px 6px 0}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid #e6e6e6;font-size:15px;color:#5a5f66;font-variant-numeric:tabular-nums}
+@media (max-width:480px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="back" href="../index.html">&larr; Maheep Chaudhary</a>
+  <span class="date">Dec 2026</span>
+</header>
+
+<article>
+  <h1>Thinking Machines' Looped Model Gains No-CoT Reasoning Unevenly Across Tasks</h1>
+
+  <div class="tldr">
+    <h2>TL;DR</h2>
+    <ul>
+      <li><strong>Goal:</strong> Discovering loop-associated behavior across different task types.</li>
+      <li><strong>Key Finding:</strong> More loops improve performance on reasoning-required tasks but stagnate on recall-associated tasks.</li>
+      <li><strong>Setup:</strong> Experiments run on Thinking Machines' <code>TML-d24-varloop-research</code> model for 1&ndash;5 loops on the NoCoT benchmark dataset.</li>
+      <li><strong>Why it matters:</strong> Looped models may pose a safety risk because looping enables implicit reasoning outside readable Chain-of-Thought (CoT). Studying how loops behave across task types helps clarify what moves out of view.</li>
+    </ul>
+  </div>
+
+  <div class="fig-cap">
+    Figure 1 (caption): Each point is one task. Performance gain beyond the model's overall improvement from 1 to 3 loops in TML (y-axis) and 1 to 8 loops in Dory (x-axis).
+  </div>
+
+  <h2>Background</h2>
+  <p>This post was inspired by Neel Nanda's comment on Westover and Kuhn's Dory article about task differences. We repeat the experiment on a second looped model to check whether the pattern holds beyond Dory.</p>
+  <ul>
+    <li><strong>Utilitarian angle:</strong> Looped models offer a path toward more decentralized, local AI since they can trade extra compute steps (loops) for parameter count. Only a few publicly released looped models exist today, including Ouro, Huginn, NVIDIA's Dory, and Thinking Machines' Inkling 2 Mini.</li>
+    <li><strong>Why CoT matters for safety:</strong> Some view CoT as a scratchpad where models write their thoughts; others dismiss it as potentially unfaithful text. A third view treats CoT as an intermediate state&mdash;similar to activations&mdash;that the model uses to reach its output, with one key difference: <strong>we can read it</strong>. Looped models move part of that state out of CoT and into latent loops we cannot read. Meanwhile, no-CoT reasoning horizons are already growing (roughly doubling each year).</li>
+    <li><strong>Unknown emergent capabilities at scale:</strong> Looping raises no-CoT reasoning more than general capability, and in a toy setting, a model with a recurrent latent connection learned to hide reasoning from a monitor much faster than a matched standard model. Interpretability tools can partly read latent reasoning in small continuous-thought models, but whether this works for looped models remains largely under-explored.</li>
+  </ul>
+
+  <h2>Setup</h2>
+  <p>We evaluated the Thinking Machines <code>TML-d24-varloop-research</code> model for <strong>1&ndash;5 loops</strong> on the <strong>NoCoT</strong> benchmark dataset.</p>
+
+  <h2>Result 1: Looping Helps Some Tasks More Than Others</h2>
+  <div class="fig-cap">
+    Figure 2 (caption): Each panel is one task, showing Dory at loops 1, 2, 4, and 8 and TML-d24-varloop-research at loops 1&ndash;5 against other released models (running median). Both models climb furthest above the baseline cloud on <code>recheck_v2</code> and <code>recon</code>. Dory values are approximated from the published chart.
+  </div>
+  <p>Going from <strong>1 loop to 3 loops</strong>, the model's reasoning score without CoT rises by <strong>9.0 points</strong>&mdash;but unevenly across tasks. Two tasks, <code>recheck_v2</code> and <code>recon</code>, jump far higher than other models, while most remaining tasks stay close to the baseline trend. Removing those two tasks drops the gain to <strong>4.5 points</strong>.</p>
+  <p>Because Dory shows the biggest jump on the same two tasks, this pattern appears to come from <strong>looping itself</strong>, not just how a single model was trained.</p>
+
+  <h2>Result 2: Reasoning Rises; Knowledge Doesn't</h2>
+  <div class="fig-cap">
+    Figure 3 (caption): Loop-by-loop jumps for the two highest-gain reasoning tasks (<code>recheck_v2</code> and <code>recon</code>) vs. negligible change across factual recall tasks.
+  </div>
+  <p>Across 5 loops, the sharpest jump occurs at the <strong>3rd loop</strong>, after which gains largely plateau or grow modestly:</p>
+  <ul>
+    <li><code>recheck_v2</code> (spot and fix the wrong line in a computation sheet): <strong>2% &rarr; 19%</strong> (stays within &plusmn;1 point after loop 3).</li>
+    <li><code>recon</code> (spot the mismatched number): <strong>5% &rarr; 16%</strong> (+3 more points after loop 3).</li>
+  </ul>
+  <p>By contrast, factual recall tasks&mdash;where the model must answer from memory with no document given&mdash;show little or no gain:</p>
+  <ul>
+    <li><code>code_fact</code> (which library module defines a given function): <strong>27% &rarr; 31%</strong></li>
+    <li><code>archive_fact</code> (first author's surname from paper title): <strong>flat</strong></li>
+    <li><code>wiki_fact</code> (person's year of birth): <strong>flat</strong></li>
+  </ul>
+  <div class="fig-cap">
+    Figure 4 (caption): Sample inputs and outputs for <code>recheck_v2</code>, <code>recon</code>, <code>code_fact</code>, <code>archive_fact</code>, and <code>wiki_fact</code>.
+  </div>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li><strong>One model only:</strong> We only tested <code>TML-d24-varloop-research</code>; other looped models like Ouro and Huginn remain to be evaluated.</li>
+    <li><strong>Approximate Dory values:</strong> Dory numbers in Figure 2 were read from a published chart rather than computed directly.</li>
+    <li><strong>Some tasks could not be judged reliably:</strong> Step-by-step tasks (such as arithmetic and symbolic reasoning) often elicit written reasoning before the answer, depressing official no-CoT scores.</li>
+    <li><strong>Unofficial scoring:</strong> Because the model frequently outputs an answer followed by reasoning (counted invalid by the official benchmark), we scored the answer given before the reasoning.</li>
+    <li><strong>Loop training distribution:</strong> The model was trained mainly at 3 loops, so part of the 2 &rarr; 3 loop jump may reflect training distribution rather than extra looping alone.</li>
+    <li><strong>General gain not proven:</strong> Outside <code>recheck_v2</code> and <code>recon</code>, the gain is small and its interval nearly reaches zero.</li>
+  </ul>
+
+  <h2>Next Steps</h2>
+  <p>Next, we are exploring whether <strong>computation itself</strong> (rather than readable CoT) can act as a signal for detecting deception&mdash;since deception requires substantial reasoning compared to straightforwardly giving the right answer.</p>
+
+  <h2>Acknowledgements</h2>
+  <p>Thank you to Nick Kuhn, Alek Westover, and Neel Nanda, whose work helped shape this post.</p>
+</article>
+
+<footer>&copy; 2026 Maheep Chaudhary</footer>
+
+</div>
+</body>
+</html>

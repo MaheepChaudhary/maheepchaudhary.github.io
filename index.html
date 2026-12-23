@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maheep Chaudhary</title>
-<meta name="description" content="Maheep Chaudhary: PhD researcher at MBZUAI working on the science of monitorability—mechanistic interpretability and CoT oversight for AI agents.">
+<meta name="description" content="Maheep Chaudhary: PhD researcher at MBZUAI working on the science of monitorability, mechanistic interpretability, and CoT oversight for AI agents.">
 <meta property="og:title" content="Maheep Chaudhary">
 <meta property="og:site_name" content="Maheep Chaudhary">
 <meta name="twitter:title" content="Maheep Chaudhary">
-<meta property="og:description" content="Maheep Chaudhary: PhD researcher at MBZUAI working on the science of monitorability—mechanistic interpretability and CoT oversight for AI agents.">
+<meta property="og:description" content="Maheep Chaudhary: PhD researcher at MBZUAI working on the science of monitorability, mechanistic interpretability, and CoT oversight for AI agents.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://maheepchaudhary.github.io/">
 <meta property="og:image" content="https://maheepchaudhary.github.io/images/pp.jpeg">
@@ -19,6 +19,7 @@
 html[data-theme="dark"]{--bg:#111315;--text:#eaecef;--muted:#9aa0a6;--muted2:#b4bac2;--border:#262a2f;--surface:#1b1e22;--accent:#4db8b0;--accent-hover:#74cfc8;--signal:#f07b3f;--node-stroke:#484f58;--edge-stroke:#2f353d;--ca-fill:#173634}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text)}
+html[data-theme="dark"] body{-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 .theme-toggle{background:none;border:none;padding:6px;margin:0;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:6px;transition:color .15s}
 .theme-toggle:hover{color:var(--text)}
@@ -123,12 +124,12 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 .agenda-grid li{border-top:1.5px solid var(--border);padding-top:14px}
 .agenda-num{display:block;font-weight:600;font-size:20px;line-height:1.2;letter-spacing:-0.02em;color:var(--accent);margin-bottom:8px}
 .agenda-grid h3{font-weight:600;font-size:16px;line-height:1.35;margin:0 0 6px}
-.agenda-grid p{font-size:14.5px;line-height:1.55;color:var(--muted2);margin:0}
+.agenda-grid p{font-size:14.5px;line-height:1.55;color:var(--text);margin:0}
 @media (max-width:720px){.agenda-grid{grid-template-columns:1fr;gap:20px}}
 </style>
 </head>
 <body>
-<div style="width:100%; min-height:100vh; box-sizing:border-box; background:var(--bg); color:var(--text); font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; font-feature-settings:'cv11','ss03';">
+<div style="width:100%; min-height:100vh; box-sizing:border-box; background:var(--bg); color:var(--text); font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size:16px; line-height:1.65; font-feature-settings:'cv11','ss03';">
 <div style="max-width:920px; margin:0 auto; padding:0 24px 96px;">
 
 <header style="padding:16px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px 24px;">
@@ -220,7 +221,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 <circle cx="225" cy="135" r="9" fill="#ffffff" stroke="#c9ccd1" stroke-width="1.5"></circle>
 <circle class="ring" cx="160" cy="85" r="16" fill="none" stroke-width="1.5" stroke-dasharray="4 3" style="stroke: var(--accent)"></circle>
 </svg>
-<figcaption style="font-weight:400; font-size:13.5px; color:var(--muted); line-height:1.5; margin-top:12px;">Fig. 1. The output can look safe while a hidden pathway (orange) carries the unsafe computation. I build monitors that read it (teal ring).</figcaption>
+<figcaption style="font-weight:400; font-size:13.5px; color:var(--muted); line-height:1.5; margin-top:12px;">Fig. 1. The output can look safe while a hidden orange pathway carries the unsafe computation. I build monitors, marked by the teal ring, that read it.</figcaption>
 </figure>
 </div>
 </div>
@@ -233,7 +234,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 <li><span class="agenda-num">02</span><h3>Models adapt to being watched</h3><p>Models can tell when they are being evaluated and change how they behave, and information can move to places interpretability tools do not look.</p></li>
 <li><span class="agenda-num">03</span><h3>Monitors must survive evasion</h3><p>I build white-box monitors for agents and test them against models that are trying to hide: backdoors, obfuscation, and reasoning that never reaches the chain of thought.</p></li>
 </ol>
-<p style="font-size:16px; margin:28px 0 0;">Current focus: activation and CoT monitorability (decoding compressed CoTs, looped models, and extending monitoring to autonomous AI agents).</p>
+<p style="font-size:16px; margin:28px 0 0;">Current focus: activation and CoT monitorability, including decoding compressed CoTs, looped models, and extending monitoring to autonomous AI agents.</p>
 </section>
 
 <section id="papers" style="margin-top:72px;">
@@ -249,7 +250,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 </div>
 <div class="qa-box">
 <p class="qa-q"><span class="qa-tag qa-tag-q">Q</span><span>How do models fool white-box monitors, and how can we catch them?</span></p>
-<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>They shift representations between linear and non-linear subspaces and distort activation covariance to evade single probes&mdash;so we built SafetyNet, an unsupervised ensemble that catches these shifts without knowing the attack in advance.</span></p>
+<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>They shift representations between linear and non-linear subspaces and distort activation covariance to evade single probes. We built SafetyNet, an unsupervised ensemble that catches these shifts without knowing the attack in advance.</span></p>
 </div>
 </div>
 
@@ -262,7 +263,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 </div>
 <div class="qa-box">
 <p class="qa-q"><span class="qa-tag qa-tag-q">Q</span><span>Should we take evaluation awareness seriously?</span></p>
-<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>Yes&mdash;we show that evaluation awareness increases in proportion to model size.</span></p>
+<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>Yes. We show that evaluation awareness increases in proportion to model size.</span></p>
 </div>
 </div>
 
@@ -275,7 +276,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 </div>
 <div class="qa-box">
 <p class="qa-q"><span class="qa-tag qa-tag-q">Q</span><span>Do sparse autoencoders separate concepts better than raw activations?</span></p>
-<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>No&mdash;we show open-source SAEs often separate factual concepts worse than the model's original neuron space.</span></p>
+<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>No. We show open-source SAEs often separate factual concepts worse than the model's original neuron space.</span></p>
 </div>
 </div>
 
@@ -301,7 +302,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 </div>
 <div class="qa-box">
 <p class="qa-q"><span class="qa-tag qa-tag-q">Q</span><span>When is an interpretability explanation actually faithful to a neural network?</span></p>
-<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>We formalize mechanistic interpretability via causal abstraction&mdash;showing how to test faithfulness with interventions and why even clean abstractions aren't a silver bullet.</span></p>
+<p class="qa-a"><span class="qa-tag qa-tag-a">A</span><span>We formalize mechanistic interpretability via causal abstraction, showing how to test faithfulness with interventions and why even clean abstractions aren't a silver bullet.</span></p>
 </div>
 </div>
 
@@ -315,7 +316,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 <div>
 <h3 style="font-weight:600; font-size:16px; letter-spacing:-0.005em; margin:0 0 20px;">Education</h3>
 <ul class="edu-list">
-<li><div class="tl-year">2026&ndash;Present</div><div class="tl-role">Ph.D. in Natural Language Processing</div><div class="tl-org">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)</div></li>
+<li><div class="tl-year">2026&ndash;Present</div><div class="tl-role">Ph.D. in Natural Language Processing</div><div class="tl-org">Mohamed bin Zayed University of Artificial Intelligence</div></li>
 <li><div class="tl-year">2023&ndash;24</div><div class="tl-role">M.Sc. in Artificial Intelligence</div><div class="tl-org">Nanyang Technological University, Singapore</div></li>
 <li><div class="tl-year">2018&ndash;22</div><div class="tl-role">B.E. in Electronics and Communication Engineering</div><div class="tl-org">Bundelkhand Institute of Engineering and Technology, India</div></li>
 </ul>
@@ -344,7 +345,7 @@ html[data-theme="dark"] svg [fill="#c8500a"]{fill:var(--signal)}
 
 <section id="contact" style="margin-top:72px;">
 <h2 style="font-weight:700; font-size:22px; line-height:1.3; letter-spacing:-0.015em; margin:0 0 24px; padding-bottom:8px; border-bottom:1px solid var(--border);">Collaborate</h2>
-<p style="margin:0;">I am open to collaborations on white-box monitoring and agent safety. The fastest way to reach me is email.</p>
+<p style="margin:0;">I am open to collaborations on monitorability, mechanistic interpretability, and agent safety. Email me with what you're working on, or the idea you'd like to explore in 2 lines. Links to GitHub repos, papers, or docs are welcome.</p>
 <p style="margin:12px 0 0;"><a href="mailto:maheepchaudhary.research@gmail.com" style="color:var(--accent);">maheepchaudhary.research@gmail.com</a></p>
 </section>
 

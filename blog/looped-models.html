@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thinking Machines' Looped Model Gains No-CoT Reasoning Unevenly Across Tasks — Maheep Chaudhary</title>
+<title>Thinking Machines' Looped Model Gains No-CoT Reasoning Unevenly Across Tasks | Maheep Chaudhary</title>
 <meta name="description" content="Experiments on Thinking Machines' TML-d24-varloop-research model for 1–5 loops on the NoCoT benchmark.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){try{if(localStorage.getItem('theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
 <style>
 :root{--bg:#ffffff;--text:#1a1a1a;--muted:#5a5f66;--border:#e6e6e6;--border2:#dde1e6;--surface:#f1f2f4;--surface2:#fafbfc;--accent:#0f5e5a;--accent-hover:#0a4441;--signal:#c8500a}
 html[data-theme="dark"]{--bg:#111315;--text:#eaecef;--muted:#9aa0a6;--border:#262a2f;--border2:#2b3036;--surface:#1b1e22;--surface2:#171a1e;--accent:#4db8b0;--accent-hover:#74cfc8;--signal:#f07b3f}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;font-feature-settings:'cv11','ss03'}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;font-size:16px;line-height:1.7;font-feature-settings:'cv11','ss03'}
+html[data-theme="dark"] body{-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}a:hover{color:var(--accent-hover)}
 .wrap{max-width:720px;margin:0 auto;padding:0 24px 96px}
 header{padding:24px 0;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
@@ -64,7 +65,7 @@ footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);font-
   <p>This post was inspired by Neel Nanda's comment on Westover and Kuhn's Dory article about task differences. We repeat the experiment on a second looped model to check whether the pattern holds beyond Dory.</p>
   <ul>
     <li><strong>Utilitarian angle:</strong> Looped models offer a path toward more decentralized, local AI since they can trade extra compute steps (loops) for parameter count. Only a few publicly released looped models exist today, including Ouro, Huginn, NVIDIA's Dory, and Thinking Machines' Inkling 2 Mini.</li>
-    <li><strong>Why CoT matters for safety:</strong> Some view CoT as a scratchpad where models write their thoughts; others dismiss it as potentially unfaithful text. A third view treats CoT as an intermediate state&mdash;similar to activations&mdash;that the model uses to reach its output, with one key difference: <strong>we can read it</strong>. Looped models move part of that state out of CoT and into latent loops we cannot read. Meanwhile, no-CoT reasoning horizons are already growing (roughly doubling each year).</li>
+    <li><strong>Why CoT matters for safety:</strong> Some view CoT as a scratchpad where models write their thoughts; others dismiss it as potentially unfaithful text. A third view treats CoT as an intermediate state, similar to activations, that the model uses to reach its output, with one key difference: <strong>we can read it</strong>. Looped models move part of that state out of CoT and into latent loops we cannot read. Meanwhile, no-CoT reasoning horizons are already growing (roughly doubling each year).</li>
     <li><strong>Unknown emergent capabilities at scale:</strong> Looping raises no-CoT reasoning more than general capability, and in a toy setting, a model with a recurrent latent connection learned to hide reasoning from a monitor much faster than a matched standard model. Interpretability tools can partly read latent reasoning in small continuous-thought models, but whether this works for looped models remains largely under-explored.</li>
   </ul>
 
@@ -75,7 +76,7 @@ footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);font-
   <div class="fig-cap">
     Figure 2 (caption): Each panel is one task, showing Dory at loops 1, 2, 4, and 8 and TML-d24-varloop-research at loops 1&ndash;5 against other released models (running median). Both models climb furthest above the baseline cloud on <code>recheck_v2</code> and <code>recon</code>. Dory values are approximated from the published chart.
   </div>
-  <p>Going from <strong>1 loop to 3 loops</strong>, the model's reasoning score without CoT rises by <strong>9.0 points</strong>&mdash;but unevenly across tasks. Two tasks, <code>recheck_v2</code> and <code>recon</code>, jump far higher than other models, while most remaining tasks stay close to the baseline trend. Removing those two tasks drops the gain to <strong>4.5 points</strong>.</p>
+  <p>Going from <strong>1 loop to 3 loops</strong>, the model's reasoning score without CoT rises by <strong>9.0 points</strong>, though unevenly across tasks. Two tasks, <code>recheck_v2</code> and <code>recon</code>, jump far higher than other models, while most remaining tasks stay close to the baseline trend. Removing those two tasks drops the gain to <strong>4.5 points</strong>.</p>
   <p>Because Dory shows the biggest jump on the same two tasks, this pattern appears to come from <strong>looping itself</strong>, not just how a single model was trained.</p>
 
   <h2>Result 2: Reasoning Rises; Knowledge Doesn't</h2>
@@ -87,7 +88,7 @@ footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);font-
     <li><code>recheck_v2</code> (spot and fix the wrong line in a computation sheet): <strong>2% &rarr; 19%</strong> (stays within &plusmn;1 point after loop 3).</li>
     <li><code>recon</code> (spot the mismatched number): <strong>5% &rarr; 16%</strong> (+3 more points after loop 3).</li>
   </ul>
-  <p>By contrast, factual recall tasks&mdash;where the model must answer from memory with no document given&mdash;show little or no gain:</p>
+  <p>By contrast, factual recall tasks, where the model must answer from memory with no document given, show little or no gain:</p>
   <ul>
     <li><code>code_fact</code> (which library module defines a given function): <strong>27% &rarr; 31%</strong></li>
     <li><code>archive_fact</code> (first author's surname from paper title): <strong>flat</strong></li>
@@ -108,7 +109,7 @@ footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--border);font-
   </ul>
 
   <h2>Next Steps</h2>
-  <p>Next, we are exploring whether <strong>computation itself</strong> (rather than readable CoT) can act as a signal for detecting deception&mdash;since deception requires substantial reasoning compared to straightforwardly giving the right answer.</p>
+  <p>Next, we are exploring whether <strong>computation itself</strong> (rather than readable CoT) can act as a signal for detecting deception, since deception requires substantial reasoning compared to straightforwardly giving the right answer.</p>
 
   <h2>Acknowledgements</h2>
   <p>Thank you to Nick Kuhn, Alek Westover, and Neel Nanda, whose work helped shape this post.</p>
